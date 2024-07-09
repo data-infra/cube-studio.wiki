@@ -34,7 +34,7 @@
 
 # 2 、平台部署
 
-* [2.1、安装docker](https://github.com/tencentmusic/cube-studio/blob/master/install/kubernetes/rancher/install_docker.md)
+* [2.1、安装docker](https://github.com/data-infra/cube-studio/blob/main/install/kubernetes/rancher/install_docker.md)
 
 * [2.1.1 、初始化机器](机器初始化)
 
