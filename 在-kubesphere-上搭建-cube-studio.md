@@ -2,6 +2,8 @@
 # 初始化机器环境(每台机器)
 
 参考 install/kubernetes/rancher/install_docker.md安装docker
+或者
+参考 install/kubernetes/rancher/install_containerd.md安装containerd
 
 ##### 修改主机名
 
@@ -48,11 +50,15 @@ rm -rf  /root/.kube/config
 
 自定义部署最好不要启用servicemesh和monitoring
 ```
+# 使用docker作为运行时
 export KKZONE=cn
 ./kk create cluster -y --with-kubernetes v1.25.16 --container-manager docker
 
+# 使用containerd作为运行时
+export KKZONE=cn
+./kk create cluster -y --with-kubernetes v1.25.16 --container-manager containerd
 
-如果自己使用kubeshpere，不使用的化可以不安装kubesphere
+如果自己使用kubeshpere可以安装，不使用的化可以不安装kubesphere
 ./kk create cluster -y --with-kubernetes v1.25.16 --container-manager docker --with-kubesphere v3.4.1 
 ```
 
@@ -62,12 +68,7 @@ kubesphere默认账号密码：admin/P@88w0rd
 
 # 部署cube-studio(主节点)
 
-1、对于kubekey部署的ipvs模式的k8s，
-
-  （1）要将install/kubernetes/start.sh脚本最后面的`kubectl patch svc istio-ingressgateway -n istio-system -p '{"spec":{"externalIPs":["'"$1"'"]}}'`注释掉。取消注释代码`kubectl patch svc istio-ingressgateway -n istio-system -p '{"spec":{"type":"NodePort"}}'`
-  （2）将配置文件install/kubernetes/cube/overlays/config/config.py中的K8S_NETWORK_MODE 改为ipvs
-
-2、服务nodeport可用端口范围要放大到10~60000
+1、服务nodeport可用端口范围要放大到10~60000
 
 ````bash
 vim /etc/kubernetes/manifests/kube-apiserver.yaml
@@ -84,9 +85,27 @@ spec:
 修改后 重启机器
 
 ````
+2、如果使用containerd运行时，替换脚本中的docker命令
+```bash
+# 安装containerd下的cli
+export TARGETARCH=amd64
+curl -L  https://github.com/containerd/nerdctl/releases/download/v1.7.2/nerdctl-1.7.2-linux-${TARGETARCH}.tar.gz | tar xzv -C /usr/local/bin nerdctl
+
+# 替换拉取文件中的拉取命令
+sed -i 's/^docker/nerdctl/g' pull_images.sh
+
+将配置文件install/kubernetes/cube/overlays/config/config.py中的K8S_NETWORK_MODE 改为ipvs
+
+```
+
+3、对于kubekey部署的ipvs模式的k8s，
+
+  （1）要将install/kubernetes/start.sh脚本最后面的`kubectl patch svc istio-ingressgateway -n istio-system -p '{"spec":{"externalIPs":["'"$1"'"]}}'`注释掉。取消注释代码`kubectl patch svc istio-ingressgateway -n istio-system -p '{"spec":{"type":"NodePort"}}'`
+  （2）将配置文件install/kubernetes/cube/overlays/config/config.py中的 CONTAINER_CLI 改为nerdctl
 
 
-3、将k8s集群的kubeconfig文件复制到install/kubernetes/config文件中，然后执行下面的部署命令，其中xx.xx.xx.xx为机器内网的ip（不是外网ip）
+4、将k8s集群的kubeconfig文件复制到install/kubernetes/config文件中，然后执行下面的部署命令，其中xx.xx.xx.xx为机器内网的ip（不是外网ip）
+
 ```
 # 在k8s worker机器上执行
 
