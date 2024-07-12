@@ -2,7 +2,9 @@
 # 初始化机器环境(每台机器)
 
 参考 install/kubernetes/rancher/install_docker.md安装docker
+
 或者
+
 参考 install/kubernetes/rancher/install_containerd.md安装containerd
 
 ##### 修改主机名
