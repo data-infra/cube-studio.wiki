@@ -60,7 +60,7 @@ export KKZONE=cn
 export KKZONE=cn
 ./kk create cluster -y --with-kubernetes v1.25.16 --container-manager containerd
 
-如果自己使用kubeshpere可以安装，不使用的化可以不安装kubesphere
+如果自己使用kubeshpere可以安装，不使用的话可以不安装kubesphere
 ./kk create cluster -y --with-kubernetes v1.25.16 --container-manager docker --with-kubesphere v3.4.1 
 ```
 
