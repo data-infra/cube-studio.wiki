@@ -13,10 +13,13 @@
 ```
 hostnamectl set-hostname [新主机名]
 ```
+修改后重新进入终端，主机名才会生效
 
 ```bash
-# 安装基础依赖
+# ubuntu安装基础依赖
 apt install -y socat conntrack ebtables ipset ipvsadm
+# centos安装基础依赖
+yum install -y socat conntrack ebtables ipset ipvsadm
 # 关闭firewalld服务
 systemctl stop firewalld
 systemctl disable firewalld
@@ -84,7 +87,7 @@ spec:
     - --service-node-port-range=1-65535      # 添加这一行
     - --advertise-address=172.16.0.17
 
-修改后 重启机器
+修改后，通过reboot命令重启机器
 
 ````
 2、如果使用containerd运行时，替换脚本中的docker命令
@@ -94,19 +97,19 @@ export TARGETARCH=amd64
 curl -L  https://github.com/containerd/nerdctl/releases/download/v1.7.2/nerdctl-1.7.2-linux-${TARGETARCH}.tar.gz | tar xzv -C /usr/local/bin nerdctl
 
 # 替换拉取文件中的拉取命令
+cd install/kubernetes/
 sed -i 's/^docker/nerdctl/g' pull_images.sh
-
-将配置文件install/kubernetes/cube/overlays/config/config.py中的K8S_NETWORK_MODE 改为ipvs
 
 ```
 
 3、对于kubekey部署的ipvs模式的k8s，
 
   （1）要将install/kubernetes/start.sh脚本最后面的`kubectl patch svc istio-ingressgateway -n istio-system -p '{"spec":{"externalIPs":["'"$1"'"]}}'`注释掉。取消注释代码`kubectl patch svc istio-ingressgateway -n istio-system -p '{"spec":{"type":"NodePort"}}'`
-  （2）将配置文件install/kubernetes/cube/overlays/config/config.py中的 CONTAINER_CLI 改为nerdctl
+
+  （2）将配置文件install/kubernetes/cube/overlays/config/config.py中的 CONTAINER_CLI的值 改为 nerdctl，K8S_NETWORK_MODE的值 改为ipvs
 
 
-4、将k8s集群的kubeconfig文件复制到install/kubernetes/config文件中，然后执行下面的部署命令，其中xx.xx.xx.xx为机器内网的ip（不是外网ip）
+4、将k8s集群的kubeconfig文件（默认位置：~/.kube/config）复制到install/kubernetes/config文件中，然后执行下面的部署命令，其中xx.xx.xx.xx为机器内网的ip（不是外网ip）
 
 ```
 # 在k8s worker机器上执行
