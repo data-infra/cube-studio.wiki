@@ -39,6 +39,8 @@ swapoff -a
 
 * 下载 KubeKey 
 
+如果下载不成功，可以多执行几次
+
 ```shell
 export KKZONE=cn
 curl -sfL https://get-kk.kubesphere.io | VERSION=v3.1.2 sh -
