@@ -59,8 +59,6 @@ status:
     memory: 81846828Ki
     nvidia.com/gpu: '1'                # 英伟达gpu的资源占用
     pods: '61'
-    tencent.com/vcuda-core: '0'        # 虚拟化gpu的可占用
-    tencent.com/vcuda-memory: '0'      # 虚拟化gpu的可占用
 ```
 如果不存在可占用gpu，那可能是因为机器上非k8s之外存在占用。需要先关停机器上的gpu占用进程，然后重启kubelet。 rancher重启kubelet的方法是 docker restart kubelet
 
