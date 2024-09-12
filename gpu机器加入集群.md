@@ -1,8 +1,15 @@
 # 1、gpu机器环境的准备  
 
-## docker 运行态
+## 机器安装驱动
 
-参考: install/kubernetes/rancher/install_gpu.md
+参考 install/kubernetes/rancher/install_gpu.md
+
+## docker 下 nvidia 运行时
+
+参考 
+
+ - install/kubernetes/rancher/init_node_gpu_ubuntu.sh
+ - install/kubernetes/rancher/init_node_gpu_centos.sh
 
 首先需要找运维同学安装机器gpu卡对应的驱动，然后需要让你的docker能识别并应用gpu驱动。
 
@@ -23,15 +30,8 @@ cat /etc/docker/daemon.json
     }
 }
 ```
-总结下：
 
-1、找运维同学在机器上安装gpu驱动  
-
-2、安装nvidia docker2（k8s没有支持新版本docker的--gpu）  
-
-3、修改docker配置文件  
-
-## containerd 运行态
+## containerd 下 nvidia 运行时
 
 当从docker 切换到containerd后，也需要在containerd中适配nvidia-container 。
 
@@ -60,7 +60,7 @@ service=true   用于推理
 notebook=true  用于开发
 ```
 
-# 3、部署k8s gpu插件
+# 3、部署k8s gpu插件（自带了）
 
 gpu/nvidia-device-plugin.yml  
 daemonset 	kube-system/nvidia-device-plugin.会在机器上部署pod，用于scheduler识别改机器可用gpu算力。
@@ -82,13 +82,14 @@ status:
 ```
 如果不存在可占用gpu，那可能是因为机器上非k8s之外存在占用。需要先关停机器上的gpu占用进程，然后重启kubelet。 rancher重启kubelet的方法是 docker restart kubelet
 
-# 5、部署k8s监控组件
+# 5、部署k8s监控组件（自带了）
+
 daemonset 	monitoring/dcgm-exporter.会在机器上部署pod，用于监控gpu上的使用率
 
 # 6、调度占用gpu
 直接写占用卡数目，对于异构gpu环境，也可以选择占用的卡型。比如1(T4),2(V100),0.1
 
-# 7、基于gpu利用率进行弹性伸缩
+# 7、基于gpu利用率进行弹性伸缩（自带了）
 
 需要先将gpu指标采集到prometheus，然后再将prometheus指标转变为对象指标控制hpa。
 
