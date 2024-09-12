@@ -1,5 +1,9 @@
 # 1、gpu机器环境的准备  
 
+## docker 运行态
+
+参考: install/kubernetes/rancher/install_gpu.md
+
 首先需要找运维同学安装机器gpu卡对应的驱动，然后需要让你的docker能识别并应用gpu驱动。
 
  - 如果你的docker是19.03及以后的版本，并且只在docker中使用而不在k8s中使用，可以只安装nvidia-container-runtime 或者 只安装nvidia-container-toolkit，然后重启docker，就可以在docker run时通过添加参数--gpus 来应用gpu卡了。
@@ -26,6 +30,22 @@ cat /etc/docker/daemon.json
 2、安装nvidia docker2（k8s没有支持新版本docker的--gpu）  
 
 3、修改docker配置文件  
+
+## containerd 运行态
+
+当从docker 切换到containerd后，也需要在containerd中适配nvidia-container 。
+
+适配 containerd中的配置文件都在 /etc/containerd/config.toml 文件中，我们可以在config.toml中修改runtime插件的配置，首先切换到runtime v2。
+
+      [plugins."io.containerd.grpc.v1.cri".containerd.runtimes]
+        [plugins."io.containerd.grpc.v1.cri".containerd.runtimes.runc]
+          runtime_type = "io.containerd.runc.v2"
+
+将CRI配置中的runc binary改为 nvidia-container-runtime 
+
+    [plugins."io.containerd.grpc.v1.cri".containerd.runtimes.runc.options]
+      [plugins."io.containerd.grpc.v1.cri".containerd.runtimes.runc.options]
+        BinaryName = "nvidia-container-runtime"
 
 # 2、将机器加入k8s集群
 
@@ -66,7 +86,11 @@ status:
 daemonset 	monitoring/dcgm-exporter.会在机器上部署pod，用于监控gpu上的使用率
 
 # 6、调度占用gpu
+直接写占用卡数目，对于异构gpu环境，也可以选择占用的卡型。比如1(T4),2(V100),0.1
 
-配置文件config.py中添加上面的gpu资源在k8s中的资源名。
+# 7、基于gpu利用率进行弹性伸缩
 
-直接写占用卡数目，对于异构gpu环境，也可以选择占用的卡型。比如1(T4),2(V100),1(VGPU)
+需要先将gpu指标采集到prometheus，然后再将prometheus指标转变为对象指标控制hpa。
+
+prometheus/prometheus_adapter目录下会部署kube-system/kubeflow-prometheus-adapter用于将prometheus指标转变为对象指标
+
