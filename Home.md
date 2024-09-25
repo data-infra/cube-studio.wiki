@@ -195,6 +195,7 @@
 
 * [5.10、各组件镜像构建](https://github.com/data-infra/cube-studio/wiki/各组件镜像构建)
 
+* [5.11、修改logo 水印，标题，图标等信息](https://github.com/data-infra/cube-studio/wiki/修改logo-水印，标题，图标等信息)
 
  # 其他文件资料
 
