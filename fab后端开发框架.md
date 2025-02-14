@@ -33,9 +33,7 @@ docker-compose up 就可以启动了
 
 ## oa登录
 
-多用户认证授权的相关逻辑在security.py中，开源版本默认为账号密码登录，若想添加oa认证，可以在MyCustomRemoteUserView中添加对应的函数，并且已添加api访问版的oa认证。用户打开页面时会自动发起oa认证，并自动注册用户，创建和用户同名的角色。 如果你需要修改oa认证，可以修改login函数。用户登录后在个人页面都会有一个秘钥，这个秘钥是用来在api访问时进行认证的。
-
-![在这里插入图片描述](https://img-blog.csdnimg.cn/f843eca7d477428ea0aca57e06313d59.png?x-oss-process=image/watermark,type_ZmFuZ3poZW5naGVpdGk,shadow_10,text_aHR0cHM6Ly9ibG9nLmNzZG4ubmV0L2x1YW5wZW5nODI1NDg1Njk3,size_16,color_FFFFFF,t_70)
+多用户认证授权的相关逻辑在security.py中，开源版本默认为账号密码登录，若想添加oa认证，可以在MyCustomRemoteUserView中添加对应的函数，并且已添加api访问版的oa认证。用户打开页面时会自动发起oa认证，并自动注册用户，创建和用户同名的角色。 如果你需要修改oa认证，可以修改login函数。用户登录后在右上角个人页面都会有一个秘钥，这个秘钥是用来在api访问时进行认证的。
 
 平台难免会继续向其他三方平台提供api接入能力，只需要其他平台在http访问时的header中提供这个字段，就能正常识别三方平台是哪个用户。后面的授权工作就和web访问相同了。
 
@@ -46,17 +44,15 @@ docker-compose up 就可以启动了
 系统自带了一个admin的用户，每个用户登录时会自动进行注册，同时admin也可以手动创建用户，另外为了更方便admin管理，框架添加了后门链接，可以自己发现。这样管理员可以模拟其他用户登录，查看用户登录后状态。
 
 ## 角色层：
-系统自带了Admin、Gamma角色，每个用户登录时会自动创建与用户名rtx同名的角色，并且会将每个用户绑定到这个同名角色和Gamma角色上，所以普通用户进来会提示各种没有权限。具有Admin角色的用户具有一切权限，比如为其他用户添加角色，为角色添加权限等。系统自带只有admin用户具有Admin角色，默认账号密码为admin/admin
+系统自带了Admin、Gamma角色，每个用户登录时会自动创建与用户名username同名的角色，并且会将每个用户绑定到这个同名角色和Gamma角色上，所以普通用户进来会提示各种没有权限。具有Admin角色的用户具有一切权限，比如为其他用户添加角色，为角色添加权限等。系统自带只有admin用户具有Admin角色，默认账号密码为admin/admin
 
 你可以手动添加各种形式的角色，可以是项目组，可以是组织架构，可以是一类用户...
 
 ## 权限层：
+
 权限层包含两部分，视图菜单view/menu和权限类型Base Permissions。即在哪些对象上具有哪些权限，比如在table1上具有add权限，在menu1上具有click权限。
 
 在代码中一般view/menu对应class，Base Permissions对应function。所以视图菜单和权限类型两者之间并不是可以随意绑定的，就像并不是所有的class都有所有的function一样。 系统自带的视图权限可以在web界面上查看。主要是某些菜单的点击权限，某些model(table)的增删改查权限，某些函数的执行权限。
-
-![在这里插入图片描述](https://img-blog.csdnimg.cn/a9a1cb777e1d412ab90d191d34db1d4b.png?x-oss-process=image/watermark,type_ZmFuZ3poZW5naGVpdGk,shadow_10,text_aHR0cHM6Ly9ibG9nLmNzZG4ubmV0L2x1YW5wZW5nODI1NDg1Njk3,size_16,color_FFFFFF,t_70)
-
 
 如果想为自己的函数或者mode注册视图权限，只需要在函数上添加has_access修饰符
 ```
@@ -249,9 +245,8 @@ from myapp import event_logger
 def list(self):
     pass
 ```
-![在这里插入图片描述](https://img-blog.csdnimg.cn/37b0f448c2f746e2b55beb5f53df322a.png?x-oss-process=image/watermark,type_ZmFuZ3poZW5naGVpdGk,shadow_10,text_aHR0cHM6Ly9ibG9nLmNzZG4ubmV0L2x1YW5wZW5nODI1NDg1Njk3,size_16,color_FFFFFF,t_70)
 
-这样用户访问以后就可以在action log中看到哪个用户什么时间访问了哪个路径做了什么操作和传递的参数。
+这样用户访问以后就可以在用户行为记录中看到哪个用户什么时间访问了哪个路径做了什么操作和传递的参数。
 
 # 数据库结构升级和回滚
 
@@ -288,4 +283,4 @@ myapp db upgrade     # 数据库表同步更新到mysql
 这样你就可以直接在自己的ide中编辑，然后容器中也能检测到自动加载执行了。注意dev模式能自动检测文件变更热加载，prod模式不能自检测，需要手动重启。 
 
 # k8s高可用部署
-本地调试完成后就需要上生产线，如果你的应用比较简单，或者只是内部使用，可以使用上面的方法使用docker-compose部署。不过我们更推荐直接部署上云，项目install/kubernetes/目录中包含了项目所需应用的全部k8s部署文件。这个可能需要你有一定的k8s基础技能。所以不再赘述，可直接参考https://github.com/tencentmusic/fab/tree/master/install/kubernetes
+本地调试完成后就需要上生产线，如果你的应用比较简单，或者只是内部使用，可以使用上面的方法使用docker-compose部署。不过我们更推荐直接部署上云，项目install/kubernetes/目录中包含了项目所需应用的全部k8s部署文件。这个可能需要你有一定的k8s基础技能。所以不再赘述，可直接参考https://github.com/data-infra/fab/tree/main/install/kubernetes

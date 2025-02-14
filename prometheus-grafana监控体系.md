@@ -1,6 +1,7 @@
 
 # prometheus架构
-![image](https://user-images.githubusercontent.com/20157705/173999019-e4436f8b-e8d7-4195-952a-0a36cf5cefda.png)
+
+![输入图片说明](https://foruda.gitee.com/images/1700636611752169254/7032c748_1019082.png "屏幕截图")
 
 其中  
  - 1、pushgateway是用来接收业务推送的数据形成metrics接口。  
@@ -12,7 +13,7 @@
 
 
 # Prometheus Operator 架构
-![image](https://user-images.githubusercontent.com/20157705/173999157-4bf7419a-ac16-47d3-8a13-17458cb98da2.png)
+![输入图片说明](https://foruda.gitee.com/images/1700636630543751571/44de54fd_1019082.png "屏幕截图")
 
 其中
 
@@ -45,11 +46,11 @@ Node exporter 主要用于暴露 metrics 给 Prometheus，其中 metrics 包括�
 
 在prometheus自带的机器监控中我们可以选中目标机器ip获取指标数据。
 
-![image](https://user-images.githubusercontent.com/20157705/173999298-20e5ce26-da71-47f5-a914-a3eff2d357db.png)
+![输入图片说明](https://foruda.gitee.com/images/1700636651600636519/e9cd127e_1019082.png "屏幕截图")
 
 为了方便一次性查看所有机器，我们也在git中prometheus/grafana-dashboard文件夹添加了新的看板dashboard的json文件，自己导入就可以。
 
-![image](https://user-images.githubusercontent.com/20157705/173999309-9df001b6-4f3e-4981-bd4a-4095d00a2adf.png)
+![输入图片说明](https://foruda.gitee.com/images/1700636795437831834/38b13910_1019082.png "屏幕截图")
 
 # 监控容器使用情况
 
@@ -67,7 +68,7 @@ service kubelet restart
 ```
 在git的部署文件中已经包含了kubelet的metrics采集和看板显示。在git的prometheus/grafana-dashboard中我们也开源了容器监控的dashboard对应的json文件。自己可以配置top榜单便于排查问题（也包含在git中）。
 
-![image](https://user-images.githubusercontent.com/20157705/173999364-8901fe90-14af-4af2-9bb3-b0684fc8c4d5.png)
+![输入图片说明](https://foruda.gitee.com/images/1700636825731122842/3148de76_1019082.png "屏幕截图")
 
 # 监控入口流量时延等信息
 
@@ -81,15 +82,15 @@ OpenResty是lua语言编写nginx插件的web服务和动态网关框架。比如
 
 Ingress-nginx新版本已经集成了指标监控。ingress-nginx的部署和监控启用和配置可以按照github官网中操作。这里粘一下效果图。
 
-![image](https://user-images.githubusercontent.com/20157705/173999408-ef27bc8f-b63b-4761-895a-43de3de81fab.png)
-![image](https://user-images.githubusercontent.com/20157705/173999427-4f49ce2b-011e-44c0-a629-274d03c2ae3e.png)
+![输入图片说明](https://foruda.gitee.com/images/1700636852657226254/cca59fc7_1019082.png "屏幕截图")
+![输入图片说明](https://foruda.gitee.com/images/1700636872328647096/b1a0a187_1019082.png "屏幕截图")
 
 
 ## Service Mesh监控
 
 可以使用istio或linkerd2来实现，因为配置服务网格会添加sidecar容器到业务容器旁边，比较麻烦，所以这里只给一个linkerd2的监控效果图。
 
-![image](https://user-images.githubusercontent.com/20157705/173999449-8b6fd863-e258-4afe-8da7-93a5d9e09e81.png)
+![输入图片说明](https://foruda.gitee.com/images/1700636889830148414/188b247c_1019082.png "屏幕截图")
 
 # 监控三方中间件
 
@@ -99,13 +100,13 @@ https://prometheus.io/docs/instrumenting/exporters/
 
 比如我们想监控kafka，可以直接在页面上跳转到kafka exporter的github，链接的exporter仓库一般都提供了docker版本，需要自己封装成k8s的deployment，并且配置k8s service，并为该exporter的service打上label，使用下文的serviceMonitor将监控添加prometheus中，并且将仓库中的grafana看板配置到grafana中。
 
-![image](https://user-images.githubusercontent.com/20157705/173999477-7e97ca59-cfeb-4039-9643-271172eb5757.png)
+![输入图片说明](https://foruda.gitee.com/images/1700636918454104879/62294129_1019082.png "屏幕截图")
 
 # 自定义pushgateway
 
 官方的pushgate是这样的
 
-![image](https://user-images.githubusercontent.com/20157705/173999495-f69d3593-6193-4a3a-993f-ef0805e89f6d.png)
+![输入图片说明](https://foruda.gitee.com/images/1700636943171542308/5fd62765_1019082.png "屏幕截图")
 
 在使用之前，有必要了解一下它的一些官方pushgateway的弊端：
 
@@ -123,9 +124,9 @@ post访问接口/{client}/webhook
 
 参数
 
-sender_type：字符串。推送类型（目前支持wechat和rtx_group）  
+sender_type：字符串。推送类型（目前支持wechat和username_group）  
 sender：字符串。推送者（TME_DataInfra或企业微信机器人key）  
-username：字符串。接收用户(逗号分隔多用户)(微信推送时为rtx，企业微信群推送时为空)  
+username：字符串。接收用户(逗号分隔多用户)(微信推送时为username，企业微信群推送时为空)  
 message: 推送字符串，如果有message字段，则仅推送message字段，否则除上面之外的所有字段会json序列化为message推送  
 
 # 监控业务自定义数据
@@ -245,18 +246,18 @@ data:
 在配置serviceMonitor之前要先通过curl service:port/metrics查看是否正常采集了数据。如果正常采集了数据，后面的监控才能正常。
 
 1、配置了servicemonitor以后，稍微等一两分钟，可以在prometheus中查看配置时否成功。
-![image](https://user-images.githubusercontent.com/20157705/173999597-2e925a63-e789-4d39-8662-0ed7e3c80c71.png)
+![输入图片说明](https://foruda.gitee.com/images/1700636966472351541/af3ca33a_1019082.png "屏幕截图")
 
 
 如果Configuration中包含了你的servicemonitor相关配置（解析成prometh的配置以后的样子），才表示你的sm配置语法正确，并且配置同步到了prometheus中。
 
 2、进入Service Discovery，可以看到你配置的servicemonitor匹配到了多少个pod。（注意由于servicemonitor文件中是匹配的service，prometheus会自动获取service下面绑定的pod，并将pod作为metrics接口的访问地址。并且会随着service下pod的变更而变更）。
 
-![image](https://user-images.githubusercontent.com/20157705/173999615-a03abb96-fb10-4c6b-a2e4-73e9fa88e6d6.png)
+![输入图片说明](https://foruda.gitee.com/images/1700636986648167707/95511d2f_1019082.png "屏幕截图")
 
 3、进入Targets，查看每个pod的metrics接口是否能正常拿到数据。如果能拿到数据，pod状态为绿色。
 
-![image](https://user-images.githubusercontent.com/20157705/173999632-9e6f9284-1ba9-4a1d-b1f6-a4ae943d728a.png)
+![输入图片说明](https://foruda.gitee.com/images/1700637009543133614/f1a15a2d_1019082.png "屏幕截图")
 
 4、有了数据就可以在Graph中查看到指标数据，并配置grafana了。
 
@@ -303,7 +304,7 @@ receivers:
 - name: 'di'
   webhook_configs:
   - send_resolved: true
-    url: 'http://cloud-pushgateway-service.monitoring/alertmanager/webhook?sender_type=rtx_group&sender=your_key'
+    url: 'http://cloud-pushgateway-service.monitoring/alertmanager/webhook?sender_type=username_group&sender=your_key'
 
 - name: 'pengluan'
   webhook_configs:
@@ -326,6 +327,7 @@ routes为要匹配的消息和发送的接收者，receivers为接收者的配�
 # Grafana
 
 **安装插件**
+
 grafana是独立于prometheus之外的，由于对prometheus兼容的比较好，所以一般使用grafana作为prometheus的可视化看板。
 
 grafana的数据源，看板都是以插件的形式进行安装的。https://grafana.com/grafana/plugins。
@@ -333,7 +335,7 @@ grafana的数据源，看板都是以插件的形式进行安装的。https://gr
 官方的镜像插件如果满足不了你的需求，需要自己编写Dockerfile来安装自己的插件。如下
 
 ```
-FROM grafana/grafana:6.0.0
+FROM grafana/grafana:9.5.20
 USER root
 
 # clickhouse数据源
@@ -374,27 +376,31 @@ Run grafana-cli plugins install ryantxu-ajax-panel
  然后重新构建镜像，并在部署grafana中替换成新镜像名。
 
 **dashboard**
+
 要想成功配置看板，需要几个步骤：1、配置数据源，2、配置chart，3、配置dashboard。
-![在这里插入图片描述](https://img-blog.csdnimg.cn/20200421231610455.png?x-oss-process=image/watermark,type_ZmFuZ3poZW5naGVpdGk,shadow_10,text_aHR0cHM6Ly9ibG9nLmNzZG4ubmV0L2x1YW5wZW5nODI1NDg1Njk3,size_16,color_FFFFFF,t_70)
+![在这里插入图片描述](https://cube-studio.oss-cn-hangzhou.aliyuncs.com/docs/image/grafana.png)
 
 
 grafana的配置是chart组成dashboard的结构。每个chart的配置需要绑定数据源，可视化报表类型，报警配置等。
 
 **Alert**
+
 在grafana监控指标难免要配置报警，在内网部署报警受到一些限制，在pushgateway中我们封装了报警接口，在上面的内容也介绍了。所以直接将grafana的报警推送地址接入到pushgateway中。
-![在这里插入图片描述](https://img-blog.csdnimg.cn/20200421231628474.png?x-oss-process=image/watermark,type_ZmFuZ3poZW5naGVpdGk,shadow_10,text_aHR0cHM6Ly9ibG9nLmNzZG4ubmV0L2x1YW5wZW5nODI1NDg1Njk3,size_16,color_FFFFFF,t_70)
+![在这里插入图片描述](https://cube-studio.oss-cn-hangzhou.aliyuncs.com/docs/image/grafana-alert.png)
 
 
 配置pushgateway的接口http://cloud-pushgateway-service.monitoring/grafana/webhook?sender_type=wechat
 
-username为rtx名，密码可以不配置。
+username为个人用户名，密码可以不配置。
 
 **其他数据源**
+
 除了可以使用prometheus数据库，grafana还支持很多其他的数据库。
 
-![在这里插入图片描述](https://img-blog.csdnimg.cn/20200421231645635.png?x-oss-process=image/watermark,type_ZmFuZ3poZW5naGVpdGk,shadow_10,text_aHR0cHM6Ly9ibG9nLmNzZG4ubmV0L2x1YW5wZW5nODI1NDg1Njk3,size_16,color_FFFFFF,t_70)
+![在这里插入图片描述](https://cube-studio.oss-cn-hangzhou.aliyuncs.com/docs/image/grafana-datasource.png)
 
 **监控业务指标**
+
 因为支持更多的数据库，所以也就可以监控数据库中的数据。比如我们可以监控es中存储的日志，也可以监控mysql中的业务数据。例如下面是监控mysql中的数据指标。
-![在这里插入图片描述](https://img-blog.csdnimg.cn/20200421231703764.png?x-oss-process=image/watermark,type_ZmFuZ3poZW5naGVpdGk,shadow_10,text_aHR0cHM6Ly9ibG9nLmNzZG4ubmV0L2x1YW5wZW5nODI1NDg1Njk3,size_16,color_FFFFFF,t_70)
+![在这里插入图片描述](https://cube-studio.oss-cn-hangzhou.aliyuncs.com/docs/image/grafana-metric.png)
 
