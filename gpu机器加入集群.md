@@ -8,8 +8,8 @@
 
 参考 
 
- - install/kubernetes/rancher/init_node_gpu_ubuntu.sh
- - install/kubernetes/rancher/init_node_gpu_centos.sh
+ - install/kubernetes/rancher/init_node_gpu_ubuntu.md
+ - install/kubernetes/rancher/init_node_gpu_centos.md
 
 首先需要找运维同学安装机器gpu卡对应的驱动，然后需要让你的docker能识别并应用gpu驱动。
 
