@@ -13,9 +13,7 @@
 
 首先需要找运维同学安装机器gpu卡对应的驱动，然后需要让你的docker能识别并应用gpu驱动。
 
- - 如果你的docker是19.03及以后的版本，并且只在docker中使用而不在k8s中使用，可以只安装nvidia-container-runtime 或者 只安装nvidia-container-toolkit，然后重启docker，就可以在docker run时通过添加参数--gpus 来应用gpu卡了。
-
- - 如果你的docker是19.03以前的版本，或者19.03以后的版本并需要在k8s中使用gpu，那需要安装nvidia docker2，因为k8s还没有支持docker的--gpu参数。安装nvidia docker2以后，修改docker 默认runtime。重启docker，这样就能在docker或者k8s中使用gpu了。
+安装nvidia docker2以后，修改docker 默认runtime。重启docker，这样就能在docker或者k8s中使用gpu了。
 ```
 cat /etc/docker/daemon.json
 
@@ -58,6 +56,8 @@ gpu-type=V100  用于表示gpu型号，或者gpu-type=T4
 train=true     用于训练
 service=true   用于推理
 notebook=true  用于开发
+
+org=public   控制资源组
 ```
 
 # 3、部署k8s gpu插件（自带了）
@@ -87,11 +87,4 @@ status:
 daemonset 	monitoring/dcgm-exporter.会在机器上部署pod，用于监控gpu上的使用率
 
 # 6、调度占用gpu
-直接写占用卡数目，对于异构gpu环境，也可以选择占用的卡型。比如1(T4),2(V100),0.1
-
-# 7、基于gpu利用率进行弹性伸缩（自带了）
-
-需要先将gpu指标采集到prometheus，然后再将prometheus指标转变为对象指标控制hpa。
-
-prometheus/prometheus_adapter目录下会部署kube-system/kubeflow-prometheus-adapter用于将prometheus指标转变为对象指标
-
+直接写占用卡数目，对于异构gpu环境，也可以选择占用的卡型。比如1(T4),2(V100)
