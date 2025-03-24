@@ -4,47 +4,11 @@
 
 参考 install/kubernetes/rancher/install_gpu.md
 
-## docker 下 nvidia 运行时
+## docker/containerd 下 nvidia 运行时
 
 参考 
 
- - install/kubernetes/rancher/init_node_gpu_ubuntu.md
- - install/kubernetes/rancher/init_node_gpu_centos.md
-
-首先需要找运维同学安装机器gpu卡对应的驱动，然后需要让你的docker能识别并应用gpu驱动。
-
-安装nvidia docker2以后，修改docker 默认runtime。重启docker，这样就能在docker或者k8s中使用gpu了。
-```
-cat /etc/docker/daemon.json
-
-{
-    # 添加下面这一段配置
-    "default-runtime": "nvidia",
-    "runtimes": {
-        "nvidia": {
-            "path": "/usr/bin/nvidia-container-runtime",
-            "runtimeArgs": []
-        }
-    }
-    # ...其他的不变
-}
-```
-
-## containerd 下 nvidia 运行时
-
-当从docker 切换到containerd后，也需要在containerd中适配nvidia-container 。
-
-适配 containerd中的配置文件都在 /etc/containerd/config.toml 文件中，我们可以在config.toml中修改runtime插件的配置，首先切换到runtime v2。
-
-      [plugins."io.containerd.grpc.v1.cri".containerd.runtimes]
-        [plugins."io.containerd.grpc.v1.cri".containerd.runtimes.runc]
-          runtime_type = "io.containerd.runc.v2"
-
-将CRI配置中的runc binary改为 nvidia-container-runtime 
-
-    [plugins."io.containerd.grpc.v1.cri".containerd.runtimes.runc.options]
-      [plugins."io.containerd.grpc.v1.cri".containerd.runtimes.runc.options]
-        BinaryName = "nvidia-container-runtime"
+ - install/kubernetes/rancher/init_node_gpu.md
 
 # 2，部署k8s集群和部署cube-studio
 
