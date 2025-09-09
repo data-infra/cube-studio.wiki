@@ -57,13 +57,7 @@ daemonset 	monitoring/dcgm-exporter.会在机器上部署pod，用于监控gpu�
 
 直接写占用卡数目，对于异构gpu环境，也可以选择占用的卡型。比如1(T4),2(V100),0.1
 
-# 8、基于gpu利用率进行弹性伸缩（自带了）
-
-需要先将gpu指标采集到prometheus，然后再将prometheus指标转变为对象指标控制hpa。
-
-prometheus/prometheus_adapter目录下会部署kube-system/kubeflow-prometheus-adapter用于将prometheus指标转变为对象指标
-
-# 9、关于cuda版本
+# 8、关于cuda版本
 
 机器安装英伟达驱动和对应版本cuda，比如驱动 550，cuda 12.4
 
