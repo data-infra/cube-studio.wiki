@@ -40,23 +40,23 @@
 
 * [2.3 、平台单机部署](https://github.com/data-infra/cube-studio/wiki/平台单机部署)
 
-* [2.4 、平台多机、多集群、多项目组 部署调度](https://github.com/data-infra/cube-studio/wiki/多机、多集群、多项目组-部署调度)
+* [2.4、离线内网部署](https://github.com/data-infra/cube-studio/wiki/内网离线部署)
 
-* [2.5 、gpu机器加入集群](https://github.com/data-infra/cube-studio/wiki/gpu机器加入集群)
+* [2.5 、平台多机、多集群、多项目组 部署调度](https://github.com/data-infra/cube-studio/wiki/多机、多集群、多项目组-部署调度)
 
-* [2.6、nfs分布式存储部署](https://github.com/data-infra/cube-studio/blob/main/install/kubernetes/nfs/NFS%E7%A6%BB%E7%BA%BF%E9%83%A8%E7%BD%B2.md)
+* [2.6 、gpu机器加入集群](https://github.com/data-infra/cube-studio/wiki/gpu机器加入集群)
 
-* [2.7 、部署harbor私有仓库](https://github.com/data-infra/cube-studio/blob/main/install/kubernetes/harbor/readme.md)
+* [2.7、nfs分布式存储部署](https://github.com/data-infra/cube-studio/blob/main/install/kubernetes/nfs/NFS%E7%A6%BB%E7%BA%BF%E9%83%A8%E7%BD%B2.md)
 
-* [2.8、替换平台组件](https://github.com/data-infra/cube-studio/wiki/替换组件)
+* [2.8 、部署harbor私有仓库](https://github.com/data-infra/cube-studio/blob/main/install/kubernetes/harbor/readme.md)
 
-* [2.9、在 kubesphere 上搭建 cube studio](https://github.com/data-infra/cube-studio/wiki/在-kubesphere-上搭建-cube-studio)
+* [2.9、替换平台组件](https://github.com/data-infra/cube-studio/wiki/替换组件)
 
-* [2.10、在k3s上搭建cube-studio](https://github.com/data-infra/cube-studio/wiki/在k3s上搭建cube‐studio)
+* [2.10、在 kubesphere 上搭建 cube studio](https://github.com/data-infra/cube-studio/wiki/在-kubesphere-上搭建-cube-studio)
 
-* [2.11、老版本升级方法](https://github.com/data-infra/cube-studio/wiki/版本升级)
+* [2.11、在k3s上搭建cube-studio](https://github.com/data-infra/cube-studio/wiki/在k3s上搭建cube‐studio)
 
-* [2.12、离线内网部署](https://github.com/data-infra/cube-studio/wiki/内网离线部署)
+* [2.12、老版本升级方法](https://github.com/data-infra/cube-studio/wiki/版本升级)
 
 
 # 3、平台使用简介
