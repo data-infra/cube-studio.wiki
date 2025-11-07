@@ -193,9 +193,11 @@
 
 * [5.9、自定义任务模板](https://github.com/data-infra/cube-studio/wiki/自定义任务模板)
 
-* [5.10、各组件镜像构建](https://github.com/data-infra/cube-studio/wiki/各组件镜像构建)
+* [5.10、新增视图页面](https://github.com/data-infra/cube-studio/wiki/新增视图页面)
 
-* [5.11、修改logo 水印，标题，图标等信息](https://github.com/data-infra/cube-studio/wiki/修改logo-水印，标题，图标等信息)
+* [5.11、各组件镜像构建](https://github.com/data-infra/cube-studio/wiki/各组件镜像构建)
+
+* [5.12、修改logo 水印，标题，图标等信息](https://github.com/data-infra/cube-studio/wiki/修改logo-水印，标题，图标等信息)
 
  # 其他文件资料
 
