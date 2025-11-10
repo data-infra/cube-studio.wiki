@@ -40,7 +40,7 @@
 
 * [2.3 、平台单机部署](https://github.com/data-infra/cube-studio/wiki/平台单机部署)
 
-* [2.4、离线内网部署](https://github.com/data-infra/cube-studio/wiki/内网离线部署)
+* [2.4、离线内网部署](https://github.com/data-infra/cube-studio/blob/main/install/kubernetes/offline.md)
 
 * [2.5 、平台多机、多集群、多项目组 部署调度](https://github.com/data-infra/cube-studio/wiki/多机、多集群、多项目组-部署调度)
 
