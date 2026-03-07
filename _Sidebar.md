@@ -1,7 +1,9 @@
 
-# 开源体验地址：(star后访问)
+# 开源体验地址：
 
 http://39.96.177.55:8888/
+
+star后方可激活访问
 
 # [企业版咨询](https://github.com/data-infra/cube-studio/wiki/%E4%BC%81%E4%B8%9A%E7%89%88vs%E5%BC%80%E6%BA%90%E7%89%88)
 
