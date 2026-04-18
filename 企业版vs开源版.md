@@ -33,7 +33,7 @@
 |数据管理|数据计算| <li>sqllab交互查询，支持mysql，<u>postgresql，clickhouse，hive，presto</u>等计算引擎   |
 |数据管理|ETL编排| <li>数据ETL任务流编排，任务管理等对接公司数据中台相应计算/调度引擎    |
 |数据管理|数据集管理| <li>允许用户随时上传样本集（图片、音频、文本等），<li><u>支持sdk进行数据集对接，<li><u>支持数据集一键探索功能      |
-|数据管理|数据标注| <li><u>支持标注平台，图/文/音/多模态各类型标注能力，<li><u>支持分布式存储打通mlops平台，<li><u> 支持项目组权限控制 <li><u> 中文汉化 <li><u>支持自动化标注：支持目标识别，目标边界识别，目标遮罩识别，图片分类，图片描述，ocr，支持图片转markdown，关键点检测，视频多目标跟踪，多说话人语音分隔，语音识别，结构化数据标注。<li><u>支持视觉大模型自动化标注：支持目标识别万物识别，支持目标边界检测万物分隔，支持目标遮罩万物分隔 <li><u>支持大模型自动化标注：文本分类，文本翻译，命名实体识别，阅读理解，问答，摘要提取，答案排序 |
+|数据管理|数据标注| <li><u>支持标注平台，图/文/音/多模态各类型标注能力，<li><u>支持分布式存储打通mlops平台，<li><u> 支持项目组权限控制，支持任务分配，标注草稿，标注审核，标注打分 <li><u> 中文汉化 <li><u>支持自动化标注：支持目标识别，目标边界识别，目标遮罩识别，图片分类，图片描述，ocr，支持图片转markdown，关键点检测，视频多目标跟踪，多说话人语音分隔，语音识别，结构化数据标注。<li><u>支持视觉大模型自动化标注：支持目标识别万物识别，支持目标边界检测万物分隔，支持目标遮罩万物分隔 <li><u>支持大模型自动化标注：文本分类，文本翻译，命名实体识别，阅读理解，问答，摘要提取，答案排序 |
 |开发环境|镜像功能| <li>镜像仓库/镜像管理/在线构建镜像。同时提供平台所有镜像，包括模板镜像/服务镜像/notebook镜像/gpu基础环境的构建方法和构建后镜像， <li><u>支持同一仓库多个秘钥配置，支持在线镜像构建       |
 |开发环境|notebook| <li>支持基于开源的Jupyterlab/vscode<u>汉化版</u>，提供在线的交互式开发调试工具；<li>提供多种可选环境ide和开发示例，支持资源类型选择 支持大数据版本，机器学习版本，深度学习版本 <li><u>大数据版本支持用户信息，hdfs客户端，hive客户端和spark客户端 </u><li>支持ssh remote与notebook对接远程开发，方便快速将本地代码提交到平台的训练环境。<li><u>ssh jumpproxy，单端口开放 <li><u>支持matlab，Rstudio等在线ide <li><u>支持gpu，cpu，内存，监控，支持git交互 <li><u>支持自定义notebook镜像，便于封装公司自己的notebook <li><u>多环境notebook，支持R语言/julia语言/python2.7/python3.6/python3.7/python3.8/python3.9/python3.10环境和cube-studio专有环境 <li><u>支持tensorboard任务可视化 <li><u>notebook支持环境镜像保存 <li><u>jupyter支持密码保护 <li><u>notebook支持整卡占用，虚拟卡占用，gpu共享占用 </u></u></u><li>支持notebook启动自动初始化环境，<li>支持notebook自动清理，续期  |
 |模型训练|拖拉拽任务流编排调试| <li>提供拖拽式交互开发环境，支持开发者以拖拽的方式完成业务逻辑的PIPLINE； <li>支持单任务调试，<li>训练支持多种资源规格（CPU、GPU等），支持卡型的选择，超时重试等。<li>任务支持独占和<u>共享占用gpu</u></li><li>分布式任务模板支持单任务调试用户镜像而非模板镜像</u>  <li><u>支持rdma资源占用 <li><u>支持gpu不同厂商，不同卡型的占用 <li><u>分布式任务模板支持gpu型号透传，rdma资源透传，拉取秘钥透传  </u></u></u><li>pipeline调试，支持定时调度，补录，并发限制，超时，实例依赖等，<li>任务管理，<li>workflow实例管理，<li>资源监控，<li><u>支持任务输入输出，<li><u>任务流全局变量，<li><u>文本/图片/echart结果可视化，<li><u>支持workflow暂停和恢复。<li><u>支持任务流优先级 <li><u>支持单任务和pipeline运行中任务监听端口提供运行中服务监听能力 <li><u>任务流支持任务推荐<li><u>定时调度支持最大保留实例数<li><u>pipeline支持任务流优先级  |
@@ -45,7 +45,7 @@
 |模型训练|TensorBoard作业| <u>实时/离线观察模型训练过程中的参数和指标变化情况    |
 |模型管理 推理服务|内部服务| 支持开发或运维工具快捷部署，提供mysql-web，postgresql web，mobgo web， redis web，neo4j，rstudio等开源工具，<u>支持ollama，xinference大模型推理   |
 |模型管理 推理服务|模型管理| 模型管理用于对模型多版本管理，支持模型发布为推理服务，<u>支持模型指标可视化  |
-|模型管理 推理服务|推理服务| <li>支持<u>ml</u>/tf/pytorch/tentortrt/onnx常规模型的多版本的0代码发布。 <li>支持gpu卡型选择，<u>支持vgpu，独占，共享占用</u>，<li>支持cpu/mem/<u>gpu等弹性伸缩，<li>支持服务优先级，</u><li>支持远程模型路径,支持随机分流和header分流，流量复制，sidecar配置，支持泛域名配置，支持配置文件挂载，启动目录/命令/环境变量/端口/指标/健康检查等 支持调试环境/测试环境/生产环境 支持域名/ip代理多种形式 <li>支持服务负载指标监控 <li>支持多版本服务滚动升级和回滚，<li><u>支持单pod滚动发布 </u><li><u>支持禁用k8s service负载均衡器 </u><li><u>支持大模型分布式推理 </u><li>提供<u>ml</u>/tf/pytorch/tentortrt/onnx常规模型推理服务镜像 支持用户自定义模型推理镜像<li><u>支持定时伸缩容</li><li><u>支持配置服务的jwt认证功能</li>  <li><u>支持推理服务在线测试         |
+|模型管理 推理服务|推理服务| <li>支持<u>ml</u>/tf/pytorch/tentortrt/onnx常规模型的多版本的0代码发布。 <li>支持gpu卡型选择，<u>支持vgpu，独占，共享占用</u>，<li>支持cpu/mem/<u>gpu等弹性伸缩，<li>支持服务优先级，</u><li>支持远程模型路径,支持随机分流和header分流，限流，流量复制，sidecar配置，支持泛域名配置，支持配置文件挂载，启动目录/命令/环境变量/端口/指标/健康检查等 支持调试环境/测试环境/生产环境 支持域名/ip代理多种形式 <li>支持服务负载指标监控 <li>支持多版本服务滚动升级和回滚，<li><u>支持单pod滚动发布 </u><li><u>支持禁用k8s service负载均衡器 </u><li><u>支持大模型分布式推理 </u><li>提供<u>ml</u>/tf/pytorch/tentortrt/onnx常规模型推理服务镜像 支持用户自定义模型推理镜像<li><u>支持定时伸缩容</li><li><u>支持配置服务的jwt认证功能</li>  <li><u>支持推理服务在线测试         |
 |监控|整体资源| <li>所有集群，所有计算机器的使用情况，包括机器的所属集群，所属资源组，机器ip，cpu/gpu类型和卡型，当前cpu/内存/gpu的使用率<li> 所有集群，所有计算pod的使用情况，包括pod所属集群，所属资源组，所属命名空间，调度ip，pod名称，启动用户，cpu，gpu，内存的申请使用率 <li><u>整体资源页面，支持管理员批量删除        |
 |监控|监控体系| <li>所有机器的gpu资源的使用情况， <li>所有机器的内存/cpu/网络io/磁盘io的负载情况， <li>所有pod的内存/cpu/gpu/网络io负载情况 <li>所有推理服务的内存/cpu/gpu/qps/吞吐 <li><u>支持ib流量监控,vgpu负载情况，npu监控 <li><u>支持首页消息提醒，支持企业微信，钉钉，飞书群聊消息推送    |
 |模型应用市场|模型应用管理方案| <li><u>提供cubestudio sdk，提供模型开发规范和使用规范    |
@@ -63,12 +63,12 @@
 |模型应用市场|推理服务sdk| <li><u>提供python sdk，对接cube tudio进行推理服务的发布，服务升级     |
 |模型应用市场|pipeline对接aihub| <li><u>aihub注册算子，可以将代码目录注册成aihub市场应用 <li><u>aihub调用算子，可以调用aihub的应用 做数据处理    |
 |大模型|大模型分布式多机多卡| <li><u>分布式多机多卡训练和加速框架：mpi/colossalai/deepspeed/horovod/megatron/mindformer/mxnet/paddlejob/mindspore/分布式训练     |
-|大模型|支持大模型推理aihub形式| <li><u>支持openjourney/gpt3/yuan/sd-v2/sd-v1.5/Stable Cascade/Stable Diffusion XL/chatglm/chatglm2/chatglm3/llama/llama2/chinese-llama2/chinese-alpaca/llama2-chinese/qwen/baichuan2/gemma/yi/aquilachat2部署          |
+|大模型|支持大模型推理aihub形式| <li><u>支持openjourney/sd-v2/sd-v1.5/Stable Cascade/Stable Diffusion XL部署          |
 |大模型|支持大模型推理| <li><u>支持vllm大模型推理，支持推理加速+流式openai接口<li><u>支持分布式多机多卡vllm大模型推理<li><u>支持mindie昇腾大模型推理服务 支持 910b和310p算力，<li><u>支持mindie分布式推理<li><u>deepseek，qwen2，chatglm4等模型推理示例<li><u>支持llm大模型服务对话测试<li><u>支持npu适配的vllm推理<li><u>支持昇腾/海光/沐曦/寒武纪/摩尔线程/昆仑芯适配的大模型推理 <li><u>支持大模型网关，支持统一入口，秘钥设定，限速，黑白名单，token限制，监控，有效期设定，多类型秘钥认证，重试，提示词模板，参数值映射，参数值固化 <li><u>支持大模型网关流量监控，qps、失败率/tps/输入token量/输出token量/e2e/ttft/tpos指标监控 |
 |大模型|支持大模型微调| <li><u>支持deepseek/chatglm4/qwen2/llama3 lora微调, mindformers微调模型，支持llama-factory 大模型sft/奖励模型/强化学习，支持npu适配的llama-factory，支持dcu适配llamafactory ，支持沐曦适配llama-factory  |
 |大模型|支持大模型量化评估| <li><u>,支持大模型量化功能，支持llamafactory大模型评估，支持opencompass大模型评估  |
 |大模型|智能对话| <li><u>提供支持多场景对话，支持提示词构建，推理接口配置，llm问答，支持问询中模型切换，清理，历史上下文     |
-|大模型|私有知识库| <li><u>私有知识库配置，私有知识库召回         |
+|大模型|私有知识库| <li><u>私有知识库配置，私有知识库召回      |
 |大模型|私有知识库| <li><u>支持召回列表模式      |
 |大模型|私有知识库| <li><u>支持aigc模式      |
 |大模型|私有知识库| <li><u>支持微信公众号服务号对接  |
