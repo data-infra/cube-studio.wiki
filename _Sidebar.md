@@ -5,6 +5,8 @@ http://39.96.177.55:8888/
 
 star后方可激活访问
 
+# [咨询企业版](https://github.com/data-infra/cube-studio/wiki/%E4%BC%81%E4%B8%9A%E7%89%88vs%E5%BC%80%E6%BA%90%E7%89%88)
+
 # 开源共建
 
  学习、部署、体验、开源建设 欢迎来撩
