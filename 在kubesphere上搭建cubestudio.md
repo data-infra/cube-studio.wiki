@@ -73,7 +73,7 @@ export KKZONE=cn
 
 kubesphere默认账号密码：admin/P@88w0rd
 
-# 部署cube-studio(主节点)
+# 部署CubeStudio(主节点)
 
 1、服务nodeport可用端口范围要放大到10~60000
 

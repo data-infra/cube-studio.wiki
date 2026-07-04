@@ -60,7 +60,7 @@ mount -t nfs 172.16.101.13:/data/nfs /data/nfs
 #验证
 df -h /data/nfs
 
-# 软链到cube studio的目录
+# 软链到CubeStudio的目录
 mkdir -p /data/nfs/k8s
 ln -s /data/nfs/k8s /data/
 

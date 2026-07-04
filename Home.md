@@ -52,9 +52,9 @@
 
 * [2.9、替换平台组件](https://github.com/data-infra/cube-studio/wiki/替换组件)
 
-* [2.10、在 kubesphere 上搭建 cube studio](https://github.com/data-infra/cube-studio/wiki/在-kubesphere-上搭建-cube-studio)
+* [2.10、在 kubesphere 上搭建 CubeStudio](https://github.com/data-infra/cube-studio/wiki/在kubesphere上搭建cubestudio)
 
-* [2.11、在k3s上搭建cube-studio](https://github.com/data-infra/cube-studio/wiki/在k3s上搭建cube‐studio)
+* [2.11、在k3s上搭建CubeStudio](https://github.com/data-infra/cube-studio/wiki/在k3s上搭建cube‐studio)
 
 * [2.12、老版本升级方法](https://github.com/data-infra/cube-studio/wiki/版本升级)
 

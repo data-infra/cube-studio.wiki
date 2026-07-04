@@ -54,11 +54,11 @@
 | 模型管理<br>推理服务 | 推理服务 | <li>支持<u>ml</u>/tf/pytorch/tentortrt/onnx常规模型的多版本的0代码发布</li><br><li>支持gpu卡型选择，<u>支持vgpu，独占，共享占用，</u>支持cpu/mem/<u>gpu等弹性伸缩</u>，<u>支持服务优先级，支持随机分流和header分流，限流，流量复制，sidecar配置</u>，支持泛域名配置，支持配置文件挂载，启动目录/命令/环境变量/端口/指标/健康检查等</li><br><li>支持调试环境/生产环境</li><br><li>支持<u>域名</u>/ip代理多种形式</li><br><li>支持服务负载指标监控</li><br><li><u>支持多版本服务滚动升级和回滚</u></li><br><li><u>支持远程模型路径</u></li><br><li>提供ml/tf/pytorch/tentortrt/onnx常规模型推理服务镜像</li><br><li>支持用户自定义模型推理镜像</li><br><li><u>支持定时伸缩容</u></li><br><li><u>支持配置服务的jwt认证功能</u></li><br><li><u>支持推理服务在线测试</u></li> |
 | 监控 | 整体资源 | <li>所有集群，所有计算机器的使用情况，包括机器的所属集群，所属资源组，机器ip，cpu/gpu类型和卡型，当前cpu/内存/gpu的使用率</li><br><li>所有集群，所有计算pod的使用情况，包括pod所属集群，所属资源组，所属命名空间，调度ip，pod名称，启动用户，cpu，gpu，内存的申请使用率</li><br><li><u>整体资源页面，支持管理员批量删除</u></li> |
 | 监控 | 监控体系 | <li>所有机器的gpu资源的使用情况，</li><br><li>所有机器的内存/cpu/网络io/磁盘io的负载情况，</li><br><li>所有pod的内存/cpu/gpu/网络io负载情况</li><br><li>所有推理服务的内存/cpu/gpu/qps/吞吐/<u>vgpu负载情况</u></li><br><li><u>支持ib流量监控</u></li><br><li><u>支持首页消息提醒，支持企业微信，钉钉，飞书群聊消息推送</u></li><br><li><u>消息报警记录，统一webhook接口</u></li><br><li><u>npu监控</u></li> |
-| AIHUB | 应用sdk | <li><u>提供cubestudio sdk，提供模型开发规范和使用规范</u></li> |
+| AIHUB | 应用sdk | <li><u>提供CubeStudio sdk，提供模型开发规范和使用规范</u></li> |
 | AIHUB | 应用sdk | <li><u>提供web端模型应用体验，支持api推理</u></li> |
 | AIHUB | 应用sdk | <li><u>提供开发多个python cuda版本的基础镜像</u></li> |
 | AIHUB | 预训练模型 | <li><u>提供视觉，听觉，nlp，多模态等400+预训练模型，提供预训练模型的模型加载和推理能力，可直接一键部署服务，并提供api</u></li> |
-| AIHUB | 模型市场 | <li><u>aihub应用对接cube-studio平台进行卡片式展示</u></li> |
+| AIHUB | 模型市场 | <li><u>aihub应用对接CubeStudio平台进行卡片式展示</u></li> |
 | AIHUB | 模型一键开发 | <li><u>提供一键转notebook开发，提供符合当前模型所需环境的jupyter</u></li> |
 | AIHUB | 模型一键微调 | <li><u>支持一键转pipeline微调链路，包括示例数据集下载，微调，模型注册，模型部署，支持微调后模型部署</u></li> |
 | AIHUB | 模型一键部署web | <li><u>提供模型一键部署提供手机端和pc端web界面和api，和demo示例弹窗演示，支持部署成推理服务</u></li> |

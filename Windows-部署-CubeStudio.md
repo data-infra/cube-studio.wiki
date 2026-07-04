@@ -1,5 +1,5 @@
 
-# Windows 部署 Cube Studio
+# Windows 部署 CubeStudio
 
 ## 环境要求
 

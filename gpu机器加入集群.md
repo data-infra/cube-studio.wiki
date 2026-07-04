@@ -10,11 +10,11 @@
 
  - install/kubernetes/rancher/init_node_gpu.md
 
-# 2，部署k8s集群和部署cube-studio
+# 2，部署k8s集群和部署CubeStudio
 
-如果已经部署了k8s和cube-studio，这里只是将gpu机器加入到k8s集群，这里可以忽略，
+如果已经部署了k8s和CubeStudio，这里只是将gpu机器加入到k8s集群，这里可以忽略，
 
-如果还没有部署k8s和cube-studio，可以参考《平台单机部署》先部署k8s集群和cube-studio
+如果还没有部署k8s和CubeStudio，可以参考《平台单机部署》先部署k8s集群和CubeStudio
 
 # 3、将机器加入k8s集群
 
@@ -61,6 +61,6 @@ daemonset 	monitoring/dcgm-exporter.会在机器上部署pod，用于监控gpu�
 
 机器安装英伟达驱动和对应版本cuda，比如驱动 550，cuda 12.4
 
-在k8s cube 容器中使用cuda版本要低于主机的cuda版本12.4，实际pytorch等代码中需要适配的cuda为镜像中cuda版本，不需要关心主机上的cuda版本
+在k8s CubeStudio 容器中使用cuda版本要低于主机的cuda版本12.4，实际pytorch等代码中需要适配的cuda为镜像中cuda版本，不需要关心主机上的cuda版本
 
 比如：在主机的cuda 12.4，在k8s中使用cuda11.8的gpu镜像，那就需要在镜像环境中安装兼容cuda 11.8的pytorch
