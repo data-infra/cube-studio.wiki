@@ -1,7 +1,7 @@
 
 # 开源体验地址：
 
-https://www.cubestudio.vip/
+https://cubestudio.vip/
 
 star后方可激活访问
 
