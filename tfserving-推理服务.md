@@ -64,7 +64,7 @@ tensorflow/serving:2.6.0-gpu
 
 如下图所示：
          
-![image](https://user-images.githubusercontent.com/20157705/175977840-cece45fa-1363-4447-a6a6-fb6e0d87b738.png)
+![image](https://cube-studio.oss-cn-hangzhou.aliyuncs.com/docs/csdn_image/a216aa406301289ed5d56ef6b1d5958c.png)
         
 
 [官网样例](https://github.com/tensorflow/serving/tree/master/tensorflow_serving/servables/tensorflow/testdata/saved_model_half_plus_two_cpu)

@@ -1,4 +1,4 @@
-![image](https://user-images.githubusercontent.com/20157705/174476217-125e7fb8-0b4d-4921-91ed-38935b8013c7.png)
+![image](https://cube-studio.oss-cn-hangzhou.aliyuncs.com/docs/csdn_image/994d68e4a22247b407a3f62398773de2.png)
 
 
 # 第一阶段发展目标：
