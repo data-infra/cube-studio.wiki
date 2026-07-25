@@ -1,14 +1,15 @@
 
 # 开源体验地址：
 
-http://39.96.177.55:8888/
+https://cubestudio.vip/
 
-# [企业版咨询](https://github.com/data-infra/cube-studio/wiki/%E4%BC%81%E4%B8%9A%E7%89%88vs%E5%BC%80%E6%BA%90%E7%89%88)
+star后方可激活访问
 
+# [咨询企业版](https://github.com/data-infra/cube-studio/wiki/%E4%BC%81%E4%B8%9A%E7%89%88vs%E5%BC%80%E6%BA%90%E7%89%88)
 
 # 开源共建
 
- 学习、部署、体验、开源建设、商业合作 欢迎来撩
+ 学习、部署、体验、开源建设 欢迎来撩
 
 
  <img border="0" width="100%" src="https://user-images.githubusercontent.com/20157705/219829986-66384e34-7ae9-4511-af67-771c9bbe91ce.jpg" />

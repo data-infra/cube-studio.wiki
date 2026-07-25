@@ -40,7 +40,7 @@
 
 * [2.3 、平台单机部署](https://github.com/data-infra/cube-studio/wiki/平台单机部署)
 
-* [2.4、离线内网部署](https://github.com/data-infra/cube-studio/wiki/内网离线部署)
+* [2.4、离线内网部署](https://github.com/data-infra/cube-studio/blob/main/install/kubernetes/offline.md)
 
 * [2.5 、平台多机、多集群、多项目组 部署调度](https://github.com/data-infra/cube-studio/wiki/多机、多集群、多项目组-部署调度)
 
@@ -52,9 +52,9 @@
 
 * [2.9、替换平台组件](https://github.com/data-infra/cube-studio/wiki/替换组件)
 
-* [2.10、在 kubesphere 上搭建 cube studio](https://github.com/data-infra/cube-studio/wiki/在-kubesphere-上搭建-cube-studio)
+* [2.10、在 kubesphere 上搭建 CubeStudio](https://github.com/data-infra/cube-studio/wiki/在kubesphere上搭建cubestudio)
 
-* [2.11、在k3s上搭建cube-studio](https://github.com/data-infra/cube-studio/wiki/在k3s上搭建cube‐studio)
+* [2.11、在k3s上搭建CubeStudio](https://github.com/data-infra/cube-studio/wiki/在k3s上搭建cube‐studio)
 
 * [2.12、老版本升级方法](https://github.com/data-infra/cube-studio/wiki/版本升级)
 
@@ -193,9 +193,11 @@
 
 * [5.9、自定义任务模板](https://github.com/data-infra/cube-studio/wiki/自定义任务模板)
 
-* [5.10、各组件镜像构建](https://github.com/data-infra/cube-studio/wiki/各组件镜像构建)
+* [5.10、新增视图页面](https://github.com/data-infra/cube-studio/wiki/新增视图页面)
 
-* [5.11、修改logo 水印，标题，图标等信息](https://github.com/data-infra/cube-studio/wiki/修改logo-水印，标题，图标等信息)
+* [5.11、各组件镜像构建](https://github.com/data-infra/cube-studio/wiki/各组件镜像构建)
+
+* [5.12、修改logo 水印，标题，图标等信息](https://github.com/data-infra/cube-studio/wiki/修改logo-水印，标题，图标等信息)
 
  # 其他文件资料
 

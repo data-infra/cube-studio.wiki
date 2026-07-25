@@ -1,6 +1,6 @@
 
 # 实现原理
-用户提交sql，选定计算引擎，cube-studio根据选定的计算引擎和用户提交的sql，发起异步任务，正式的执行在worker中，结果保存在分布式存储csv中
+用户提交sql，选定计算引擎，CubeStudio根据选定的计算引擎和用户提交的sql，发起异步任务，正式的执行在worker中，结果保存在分布式存储csv中
 
 要求: sqllab只能对接查询引擎，通过网络请求，发送sql，并不能作为driver端，无法监听端口。所以无法作为spark的driver端，只能对接clickhouse，presto，imapa等查询网关。
 
