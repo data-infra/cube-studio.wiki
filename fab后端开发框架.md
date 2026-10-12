@@ -274,12 +274,12 @@ myapp db upgrade     # 数据库表同步更新到mysql
 
 单机部署调试的部署配置在install/docker/docker-compose.yaml文件中，其中包含redis/myapp/beat/worker等服务，另外还需要自己提供mysql数据库。如果的控制台需求比较简单，可以在docker-compose.yaml中注释掉你不需要的部分。
 
-另外为了方便调试，一般会将代码目录、配置文件，甚至本地python库挂载到容器中
+另外为了方便调试，一般会将代码目录，甚至本地python库挂载到容器中
 ```
 - ../../myapp/:/home/myapp/myapp/  
 - ./entrypoint.sh:/entrypoint.sh
-- ./config.py:/home/myapp/myapp/config.py
 ```
+配置文件config.py和project.py就在myapp目录下面，跟着上面的代码目录一起挂载进容器，不需要再单独挂载。
 这样你就可以直接在自己的ide中编辑，然后容器中也能检测到自动加载执行了。注意dev模式能自动检测文件变更热加载，prod模式不能自检测，需要手动重启。 
 
 # k8s高可用部署
