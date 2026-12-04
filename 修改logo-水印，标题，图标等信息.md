@@ -1,7 +1,7 @@
 
 # 修改logo/水印/标题
 
-参考 dev/common/，替换目录下的图片，然后在改目录下 构建一个前端镜像，并推送到自己的镜像仓库
+参考 dev/common/，替换目录下的图片，然后在该目录下 构建一个新的前端镜像，并推送到自己的镜像仓库
 
 <img width="1249" height="611" alt="image" src="https://github.com/user-attachments/assets/40fb6058-58a7-40b8-82c8-31c70dbc00a4" />
 
